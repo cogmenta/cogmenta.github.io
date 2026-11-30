@@ -14,7 +14,7 @@ Live: https://cogmenta.tech/
 | `/team/` | Team, open role, supporters |
 | `/pricing/` | Capture kit and LoOP Work plans |
 
-Each of the first four has a Korean copy under `/ko/`. A new top-level folder must also be added to the `cp -R` line in `.github/workflows/deploy.yml`, or it will not be deployed.
+The site is English only; `/ko/` is a redirect to `/` so old links keep working. A new top-level folder must also be added to the `cp -R` line in `.github/workflows/deploy.yml`, or it will not be deployed.
 
 ## Local development
 
