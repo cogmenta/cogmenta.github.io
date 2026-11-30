@@ -701,3 +701,10 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 @media (max-width: 620px) {
   .hooks--4 { grid-template-columns: 1fr; }
 }
+
+/* ---- HOME: keyword hooks, short explore row ---- */
+.hooks--keys .hook h2 { font-size: clamp(var(--cg-text-lg), 2.4vw, var(--cg-text-xl)); margin: var(--cg-space-3) 0 var(--cg-space-2); }
+.hooks--keys .hook p { font-family: var(--cg-font-mono); font-size: var(--cg-text-xs); letter-spacing: 0.04em; color: var(--cg-accent-text); }
+.ladder .rung h3 { margin-bottom: 0; }
+.section--tight { padding: var(--cg-space-16) 0; }
+.hook--link h3 { margin-top: 0; }

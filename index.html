@@ -48,7 +48,7 @@
 <script>document.documentElement.classList.remove('no-js');</script>
 <script>
 (function () {
-  var to = { '#team': 'team/', '#technology': 'technology/', '#scaling': 'technology/#scaling', '#deploy': 'technology/#research', '#why': 'product/#why', '#pilot': 'product/#pilot' }[location.hash];
+  var to = { '#team': 'team/', '#technology': 'technology/', '#scaling': 'technology/#scaling', '#deploy': 'technology/#research', '#why': 'product/', '#pilot': 'product/' }[location.hash];
   if (to) location.replace(to);
 })();
 </script>
@@ -97,7 +97,7 @@
         <p data-animate data-fx="decode" class="eyebrow">Law firms · Patent firms · Clinics</p>
         <h1 data-animate data-fx="focus" class="hero-title">The self-driving layer for <span class="hl">enterprise AI.</span></h1>
         <p data-animate class="hero-sub">
-          Expert work is stuck in old software that AI cannot see. We record how your firm really works, find the work people repeat every day, and let agents run it while <strong>a person signs off</strong>. Every correction trains <strong>an expert model your firm owns</strong>.
+          Records how your firm really works. Agents run what repeats. <strong>A person signs off</strong>, and every correction trains <strong>a model your firm owns</strong>.
         </p>
         <div data-animate class="hero-actions">
           <a href="mailto:admin@cogmenta.biz?subject=Cogmenta%20pilot" class="cg-btn" data-fx="orbit magnetic">Book a free pilot</a>
@@ -134,21 +134,21 @@
 
     <!-- Three hooks -->
     <div class="wrap">
-      <div data-animate data-stagger data-fx="spotlight" class="hooks">
+      <div data-animate data-stagger data-fx="spotlight" class="hooks hooks--keys">
         <article class="hook">
           <span class="hook-no">01</span>
-          <h2>It sees the real work</h2>
-          <p>A context layer built from screens, calls and files: the work that no chat window or SaaS tool sees.</p>
+          <h2>Sees the work.</h2>
+          <p>Screens · calls · files</p>
         </article>
         <article class="hook">
           <span class="hook-no">02</span>
-          <h2>It drives the repeated work</h2>
-          <p>Agents run the workflows your people repeat every day. A person signs off on every judgment call.</p>
+          <h2>Runs the work.</h2>
+          <p>Agents · a person signs off</p>
         </article>
         <article class="hook">
           <span class="hook-no">03</span>
-          <h2>Your firm owns what it learns</h2>
-          <p>Every correction trains your firm’s own expert model. It stays with the firm, not with a model lab.</p>
+          <h2>Keeps the learning.</h2>
+          <p>A model your firm owns</p>
         </article>
       </div>
       <p data-animate class="readout-k">From our three live pilots</p>
@@ -167,61 +167,45 @@
       <div class="section-head">
         <p data-animate data-fx="decode" class="eyebrow">Vision · Decentralized expertise</p>
         <h2 data-animate class="section-title section-title--xl">Labs are building one mind. <span class="hl nl">We’re building a million.</span></h2>
-        <p data-animate class="section-desc">Today, experts’ judgment is bought and put into a few frontier models that every firm then rents. We think each expert and each firm should own their knowledge: <strong>a local model that keeps growing with their work</strong>, outlives the expert, and earns royalties when other firms use it.</p>
       </div>
       <div data-animate data-stagger class="ladder">
         <div class="rung">
           <span class="rung-k">Each firm</span>
           <h3>Self-driving layer</h3>
-          <p>Learns the firm’s own work and keeps getting better.</p>
         </div>
         <div class="bridge-arrow" aria-hidden="true"><span>spreads to</span></div>
         <div class="rung">
           <span class="rung-k">Every expert</span>
           <h3>Decentralized expertise</h3>
-          <p>Every expert and small firm grows its own expert AI.</p>
         </div>
         <div class="bridge-arrow" aria-hidden="true"><span>adds up to</span></div>
         <div class="rung">
           <span class="rung-k">Humanity</span>
           <h3>Creativity &amp; economy</h3>
-          <p>More time for new ideas. Value stays with the people who create it.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================= EXPLORE ================= -->
-  <section class="section" id="explore">
+  <section class="section section--tight" id="explore" aria-label="Explore">
     <div class="wrap">
-      <div class="section-head">
-        <p data-animate data-fx="decode" class="eyebrow">Explore</p>
-        <h2 data-animate class="section-title">One layer. <span class="hl">Four places to look closer.</span></h2>
-      </div>
       <div data-animate data-stagger data-fx="spotlight" class="hooks hooks--4">
         <a class="hook hook--link" href="product/">
-          <span class="hook-no">01</span>
-          <h3>Product</h3>
-          <p>What the layer does, where it runs, and results from live pilots.</p>
-          <span class="hook-go">Open <span class="arw" aria-hidden="true">→</span></span>
+          <h3>Product <span class="arw" aria-hidden="true">→</span></h3>
+          <p>What it does, where it runs, pilot results.</p>
         </a>
         <a class="hook hook--link" href="technology/">
-          <span class="hook-no">02</span>
-          <h3>Technology</h3>
-          <p>The dual loop, the research behind it, and the context scaling law.</p>
-          <span class="hook-go">Open <span class="arw" aria-hidden="true">→</span></span>
+          <h3>Technology <span class="arw" aria-hidden="true">→</span></h3>
+          <p>The dual loop, the scaling law, the research.</p>
         </a>
         <a class="hook hook--link" href="pricing/">
-          <span class="hook-no">03</span>
-          <h3>Pricing</h3>
-          <p>The capture kit in three sizes, and LoOP Work monthly plans.</p>
-          <span class="hook-go">Open <span class="arw" aria-hidden="true">→</span></span>
+          <h3>Pricing <span class="arw" aria-hidden="true">→</span></h3>
+          <p>Capture kit and monthly plans.</p>
         </a>
         <a class="hook hook--link" href="team/">
-          <span class="hook-no">04</span>
-          <h3>Team</h3>
-          <p>Researchers and engineers who have studied how experts work for years.</p>
-          <span class="hook-go">Open <span class="arw" aria-hidden="true">→</span></span>
+          <h3>Team <span class="arw" aria-hidden="true">→</span></h3>
+          <p>Six PhD-level researchers, ex-FAANG.</p>
         </a>
       </div>
     </div>
