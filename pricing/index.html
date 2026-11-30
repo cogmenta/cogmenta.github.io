@@ -37,11 +37,11 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 220ms; --dur-long: 420ms;
   --container: 1200px; --gutter: 40px; --gap-columns: 24px; --section-gap: 120px;
   --radius-panel: 10px; --radius-control: 6px; --radius-small: 3px; --radius-pill: 999px;
-  --tracking-display: -0.02em; --nav-h: 52px;
+  --tracking-display: -0.02em; --nav-h: 52px; --site-nav-h: 64px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) * 2); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) * 2 + var(--site-nav-h)); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-select); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 400; background: var(--color-paper); }
 ::selection { background: var(--color-select-wash); color: var(--color-ink); }
@@ -77,11 +77,11 @@ button, input { font: inherit; }
 .mark { width: 22px; height: 22px; }
 .global a { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; font: 600 var(--text-sm) var(--font-display); color: var(--color-ink); }
 .global .crumb { color: var(--color-muted); font: 400 var(--text-sm) var(--font-body); }
-.local { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 300; background: var(--glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--color-rule); }
+.local { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--site-nav-h)); z-index: 300; background: var(--glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--color-rule); }
 .local .wrap { display: flex; align-items: center; gap: var(--space-lg); height: var(--nav-h); }
 .local .name { font: 600 var(--text-lg) var(--font-display); color: var(--color-ink); text-decoration: none; margin-right: auto; letter-spacing: var(--tracking-display); }
 .local nav { display: flex; gap: var(--space-lg); font-size: var(--text-xs); }
-body[data-view="request"] .global { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 300; background: var(--glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+body[data-view="request"] .global { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--site-nav-h)); z-index: 300; background: var(--glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 .global .g-compare { margin-left: auto; font: 500 var(--text-sm) var(--font-body); }
 .bar-total { font-size: var(--text-sm); }
 .bar-total b { color: var(--color-ink); font-weight: 600; }
@@ -137,7 +137,7 @@ section { padding-block: var(--section-gap) 0; }
 /* compare */
 .compare-scroll { overflow-x: auto; }
 .compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: var(--text-sm); }
-.compare thead th { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h)); background: var(--color-paper); z-index: 2; padding: var(--space-md) var(--space-sm); vertical-align: bottom; text-align: center; border-bottom: 1px solid var(--color-rule); }
+.compare thead th { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + var(--site-nav-h)); background: var(--color-paper); z-index: 2; padding: var(--space-md) var(--space-sm); vertical-align: bottom; text-align: center; border-bottom: 1px solid var(--color-rule); }
 .compare thead img { height: 64px; width: auto; margin: 0 auto var(--space-xs); }
 .compare thead img.short { height: 36px; margin-top: 28px; }
 .compare thead img.mid { height: 60px; margin-top: var(--space-2xs); }
@@ -272,7 +272,7 @@ section { padding-block: var(--section-gap) 0; }
 .up { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-md); }
 .up a { color: var(--color-ink); }
 
-.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h)); height: calc(100vh - var(--nav-h) - env(safe-area-inset-top, 0px)); display: grid; align-content: center; }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + var(--site-nav-h)); height: calc(100vh - var(--nav-h) - var(--site-nav-h) - env(safe-area-inset-top, 0px)); display: grid; align-content: center; }
 .gallery { position: relative; aspect-ratio: 16 / 10; }
 .gallery img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
 .gallery img.on { opacity: 1; }
@@ -332,6 +332,43 @@ section { padding-block: var(--section-gap) 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Site nav and footer, the same as on the other pages (styles.css), drawn with this page's tokens */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 401; height: var(--site-nav-h); background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line); font-family: var(--font-body); }
+.nav-inner { max-width: 1200px; height: 100%; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; color: var(--navy); text-decoration: none; }
+.wordmark { height: 30px; width: auto; color: var(--navy); display: block; }
+.mark-inner { stroke: var(--teal); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link { font-size: 14px; font-weight: 500; color: var(--slate); text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: color .15s, background .15s; }
+.nav-link:hover { color: var(--ink); background: var(--ice); }
+.nav-link-active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--teal); border-radius: 0; }
+.nav-cta { margin-left: 8px; display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); font: 600 14px var(--font-display); text-decoration: none; }
+.nav-cta:hover { background: var(--ice); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; margin-right: -8px; }
+.nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: transform .15s, background .15s, top .15s; }
+.nav-toggle-icon { position: relative; }
+.nav-toggle-icon::before, .nav-toggle-icon::after { content: ''; position: absolute; left: 0; }
+.nav-toggle-icon::before { top: -7px; } .nav-toggle-icon::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 920px) {
+  .nav { background: var(--white); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav-inner { padding: 0 24px; }
+  .nav-toggle { display: block; }
+  .nav-links { position: fixed; inset: var(--site-nav-h) 0 0 0; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; background: var(--white); display: none; overflow-y: auto; }
+  .nav-links.nav-open { display: flex; }
+  .nav-links .nav-link { padding: 16px 0; font-size: 17px; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+  .nav-links .nav-cta { margin: 16px 0 0; justify-content: center; }
+}
+@media (max-width: 620px) { .nav-inner { padding: 0 16px; } .wordmark { height: 28px; } }
+.footer { margin-top: var(--section-gap); padding: 32px 0; background: #071527; color: #9FB0BF; font-family: var(--font-body); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.footer .wordmark { height: 28px; color: var(--white); }
+.footer-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+.footer-meta a { color: #9FB0BF; text-decoration: none; }
+.footer-meta a:hover { color: var(--white); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -342,9 +379,32 @@ section { padding-block: var(--section-gap) 0; }
   <symbol id="i-mark" viewBox="0 0 240 240"><path d="M174.5 203.9 A100 100 0 1 1 196.6 55.7" fill="none" stroke-width="14" style="stroke: var(--navy)"/><polygon points="206,45.2 184.6,63.2 209.5,71" style="fill: var(--navy)"/><circle cx="172" cy="168" r="36" fill="none" stroke-width="14" style="stroke: var(--teal)"/></symbol>
 </svg>
 
+<!-- Nav -->
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="../" class="brand" aria-label="Cogmenta home">
+      <svg class="wordmark" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M174.5 203.9 A100 100 0 1 1 196.6 55.7" fill="none" stroke="currentColor" stroke-width="14"/>
+        <polygon points="206,45.2 184.6,63.2 209.5,71" fill="currentColor"/>
+        <circle class="mark-inner" cx="172" cy="168" r="36" fill="none" stroke-width="14"/>
+        <text x="226" y="204" font-family="Sora, sans-serif" font-weight="600" font-size="134" letter-spacing="-4" fill="currentColor">gmenta</text>
+      </svg>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-expanded="false" aria-controls="nav-links">
+      <span class="nav-toggle-icon"></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="../product/" class="nav-link">Product</a>
+      <a href="../technology/" class="nav-link">Technology</a>
+      <a href="./" class="nav-link nav-link-active" aria-current="page">Pricing</a>
+      <a href="../team/" class="nav-link">Team</a>
+      <a href="mailto:admin@cogmenta.biz?subject=Cogmenta%20pilot" class="nav-cta">Book a pilot</a>
+    </div>
+  </div>
+</nav>
+
 <header class="global">
   <div class="wrap">
-    <a href="https://cogmenta.tech/"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>Cogmenta</a>
     <span class="crumb" id="crumb">Capture kit</span>
     <a class="link g-compare" id="g-compare" href="#compare" hidden>Compare</a>
     <span class="bar-total muted" id="g-total-wrap" hidden>Total <b class="num" id="bar-total">$5,499</b></span>
@@ -516,7 +576,24 @@ section { padding-block: var(--section-gap) 0; }
   <div class="mbar"><span class="muted">Total <b class="num" id="m-total">$5,499</b></span><a class="btn btn--line btn--small" href="#order" id="m-req">Review and buy</a></div>
 </main>
 
-<footer class="foot"><div class="wrap"><span>Cogmenta capture kit. Prices in US dollars.</span><a class="link" href="https://cogmenta.tech/">cogmenta.tech</a></div></footer>
+<footer class="footer" data-product="cogmenta" data-theme="dark">
+  <div class="wrap footer-inner">
+    <svg class="wordmark wordmark--footer" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cogmenta">
+      <path d="M174.5 203.9 A100 100 0 1 1 196.6 55.7" fill="none" stroke="currentColor" stroke-width="14"/>
+      <polygon points="206,45.2 184.6,63.2 209.5,71" fill="currentColor"/>
+      <circle class="mark-inner" cx="172" cy="168" r="36" fill="none" stroke-width="14"/>
+      <text x="226" y="204" font-family="Sora, sans-serif" font-weight="600" font-size="134" letter-spacing="-4" fill="currentColor">gmenta</text>
+    </svg>
+    <div class="footer-meta">
+      <a href="mailto:admin@cogmenta.biz">admin@cogmenta.biz</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <span>Prices in US dollars</span>
+      <span>Minneapolis, MN</span>
+      <span>© 2026 Cogmenta, Inc.</span>
+    </div>
+  </div>
+</footer>
 
 <script>
 document.documentElement.classList.add("js");
@@ -798,4 +875,14 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+</script>
+<script>
+(function () { /* mobile nav drawer, as in /script.js */
+  var t = document.querySelector('.nav-toggle'), l = document.getElementById('nav-links');
+  if (!t || !l) return;
+  function set(o) { t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', t.getAttribute(o ? 'data-close' : 'data-open')); l.classList.toggle('nav-open', o); document.body.style.overflow = o ? 'hidden' : ''; }
+  t.addEventListener('click', function () { set(t.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && t.getAttribute('aria-expanded') === 'true') { set(false); t.focus(); } });
+  l.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+})();
 </script>
