@@ -82,6 +82,7 @@ button, input { font: inherit; }
 .local .name { font: 600 var(--text-lg) var(--font-display); color: var(--color-ink); text-decoration: none; margin-right: auto; letter-spacing: var(--tracking-display); }
 .local nav { display: flex; gap: var(--space-lg); font-size: var(--text-xs); }
 body[data-view="request"] .global { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--site-nav-h)); z-index: 300; background: var(--glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+body[data-view="lineup"] .global { display: none; } /* the lineup's own bar already says "Capture kit" */
 .global .g-compare { margin-left: auto; font: 500 var(--text-sm) var(--font-body); }
 .bar-total { font-size: var(--text-sm); }
 .bar-total b { color: var(--color-ink); font-weight: 600; }
