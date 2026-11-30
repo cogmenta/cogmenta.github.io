@@ -708,3 +708,20 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .ladder .rung h3 { margin-bottom: 0; }
 .section--tight { padding: var(--cg-space-16) 0; }
 .hook--link h3 { margin-top: 0; }
+
+/* ---- HOME: explore cards carry a picture from the page they open ---- */
+.hook--visual { position: relative; min-height: 280px; padding: 0; overflow: hidden; justify-content: flex-end; border: none; background: var(--cg-navy, #0B1F3A); }
+.hook--visual::before { z-index: 2; }
+.hv-art { position: absolute; inset: 0; display: block; transition: transform var(--cg-dur-base) var(--cg-ease); }
+.hook--visual:hover .hv-art { transform: scale(1.04); }
+.hv-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(7, 21, 39, .88) 100%); }
+.hv-art img { width: 100%; height: 100%; object-fit: cover; }
+.hv-art--shot img { object-position: left top; }
+.hv-art--graph { background: #fff; }
+.hv-art--graph img { object-fit: contain; padding: var(--cg-space-4); }
+.hv-art--box { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #1d3a5f, #0B1F3A 70%); }
+.hv-art--box img { width: 62%; height: auto; object-fit: contain; margin-top: -12%; }
+.hv-art--team { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
+.hv-art--team i { background: #132D52; }
+.hook--visual h3 { position: relative; z-index: 1; margin: 0; padding: var(--cg-space-6); color: #fff; font-size: var(--cg-text-lg); }
+.hook--visual:hover { box-shadow: var(--cg-shadow-md); }
