@@ -338,26 +338,21 @@ section { padding-block: var(--section-gap) 0; }
 }
 
 
-/* Pricing hero: the kit and the plan, side by side and equal */
+/* Pricing hero: the kit and the plan, two plain cards of equal weight */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-top: var(--space-xl); }
-.duo-card { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-xl); border-radius: var(--radius-panel); background: var(--color-paper-2); border: 1px solid var(--color-rule); }
-.duo-card--dark { background: var(--navy); border-color: var(--navy); color: #C9D4DE; }
-.duo-card--dark h2, .duo-card--dark .duo-p b { color: var(--white); }
-.duo-k { font: 500 var(--text-xs) var(--font-data); letter-spacing: .1em; text-transform: uppercase; color: var(--teal-text); }
-.duo-card--dark .duo-k { color: var(--teal); }
+.duo-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-xs); padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-panel); background: var(--color-paper-2); }
 .duo-card h2 { font-size: var(--text-section); }
-.duo-d { max-width: 44ch; }
-.duo-card:not(.duo-card--dark) .duo-d { color: var(--color-muted); }
-.duo-p { font-size: var(--text-lg); margin-top: var(--space-xs); }
-.duo-p b { font-weight: 600; color: var(--color-ink); }
-.duo-card .chapters { margin-top: var(--space-xs); }
-.duo-list { list-style: none; padding: 0; margin: var(--space-xs) 0 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
-.duo-list li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin: 0 10px 2px 0; }
-.duo-card .btn { align-self: flex-start; margin-top: auto; }
-.btn--fill-light { background: var(--white); color: var(--navy); border: 1px solid var(--white); }
-.btn--fill-light:hover { background: var(--teal-100); }
-h2 .muted { color: var(--color-muted); }
-@media (max-width: 820px) { .duo { grid-template-columns: 1fr; } .duo-card { padding: var(--space-lg); } }
+.duo-d { font-size: var(--text-lead); color: var(--color-ink-2); }
+.duo-p { color: var(--color-muted); }
+.duo-p b { font-weight: 500; }
+.duo-card .btn { margin-top: var(--space-md); }
+.runs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+.runs article { padding: var(--space-xl); border-radius: var(--radius-panel); background: var(--color-paper-2); }
+.runs h3 { margin-bottom: var(--space-xs); }
+.runs p { color: var(--color-muted); }
+.runs .runs-p { margin-top: var(--space-md); color: var(--color-ink); font-weight: 500; font-size: var(--text-sm); }
+.runs-cta { margin-top: var(--space-xl); }
+@media (max-width: 820px) { .duo, .runs { grid-template-columns: 1fr; } .duo-card { padding: var(--space-xl) var(--space-lg); } }
 
 /* Site nav and footer, the same as on the other pages (styles.css), drawn with this page's tokens */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 401; height: var(--site-nav-h); background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid var(--line); font-family: var(--font-body); }
@@ -441,75 +436,36 @@ h2 .muted { color: var(--color-muted); }
 <main id="v-lineup" data-view="lineup">
   <div class="local"><div class="wrap">
     <a class="name" href="#">Pricing</a>
-    <nav aria-label="Pricing"><a href="#kits">Capture kit</a><a href="#plans">LoOP Work</a><a href="#compare">Compare</a></nav>
+    <nav aria-label="Pricing"><a href="#kits">Capture kit</a><a href="#compare">Compare</a><a href="#plans">LoOP Work</a><a href="#runs">Cloud</a></nav>
   </div></div>
 
   <div class="family wrap">
     <h1>Pricing</h1>
-    <p class="lead">Two parts: a capture kit you buy once, and LoOP Work, a monthly plan that runs on it.</p>
     <div class="duo">
       <article class="duo-card">
-        <p class="duo-k">Hardware · bought once</p>
         <h2>Capture kit</h2>
-        <p class="duo-d">Learns how your office works. Installed on site by our engineers.</p>
+        <p class="duo-d">Buy once.</p>
         <p class="duo-p num">From <b id="d-kit"></b></p>
-        <nav class="chapters" aria-label="Kits and parts">
-          <a href="#lite"><span class="ic"><img src="img/r3/box-lite.webp" alt="" style="max-height:30px" width="900" height="760"></span>Lite</a>
-          <a href="#standard"><span class="ic"><img src="img/r3/box-standard.webp" alt="" width="900" height="900"></span>Standard</a>
-          <a href="#max"><span class="ic"><img src="img/r3/box-max.webp" alt="" width="900" height="900"></span>Max</a>
-          <a href="#link"><span class="ic"><img src="img/r3/dev-printer.webp" alt="" style="max-height:26px" width="900" height="600"></span>Cogmenta Link</a>
-        </nav>
         <a class="btn btn--line" href="#kits">Explore the kits</a>
       </article>
-      <article class="duo-card duo-card--dark">
-        <p class="duo-k">Subscription · monthly</p>
+      <article class="duo-card">
         <h2>LoOP Work</h2>
-        <p class="duo-d">Your firm’s workflow models and agents, kept up to date. LoOP Agent is included, with no charge per job.</p>
+        <p class="duo-d">Pay monthly.</p>
         <p class="duo-p num">From <b id="d-plan"></b> a month</p>
-        <ul class="duo-list"><li>Office fee and a price per person</li><li>Calls included every working day</li><li>Care for the capture box, and support</li></ul>
-        <a class="btn btn--fill-light" href="#plans">See the plans</a>
+        <a class="btn btn--line" href="#plans">See the plans</a>
       </article>
     </div>
   </div>
 
   <div class="lineup-band" id="kits">
     <div class="wrap">
-      <h2>Capture kit. <span class="muted">Explore the lineup.</span></h2>
+      <h2>Capture kit.</h2>
       <div class="lineup" id="lineup"></div>
     </div>
   </div>
 
-  <section id="plans" class="wrap" aria-labelledby="plans-h">
-    <div class="sec-head"><h2 id="plans-h">LoOP Work. <span class="muted">Monthly, matched to your kit.</span></h2><p>You buy the kit once. LoOP Work is a monthly plan that matches your kit.</p></div>
-    <div class="est panel">
-      <div>
-        <div class="ctl">
-          <div class="val"><label for="e-people">People at your office</label><output id="e-people-v" for="e-people">15</output></div>
-          <input type="range" id="e-people" min="1" max="41" value="15">
-        </div>
-        <div class="ctl">
-          <div class="val"><label for="e-phone">Calls a day</label><output id="e-phone-v" for="e-phone">12</output></div>
-          <input type="range" id="e-phone" min="0" max="120" step="1" value="12">
-          <p class="hint">Calls LoOP Agent answers or makes. We count 22 working days a month.</p>
-        </div>
-      </div>
-      <div class="bill" aria-live="polite">
-        <p class="plan" id="e-plan"></p>
-        <p class="sum num" id="e-sum"></p>
-        <ul id="e-lines"></ul>
-      </div>
-    </div>
-    <div class="plans-scroll"><table class="plans-t" id="plans-table"></table></div>
-    <p class="monthly">All plan prices are a month, in US dollars. LoOP Agent has no charge per job.</p>
-    <div class="covers">
-      <div><h3>Office fee</h3><p>Your company’s LoOP Work: its workflow models and agents, kept up to date, plus care for the capture box and support.</p></div>
-      <div><h3>Per person</h3><p>Recording, captioning and chat for each person. LoOP Agent is included, with no charge per job.</p></div>
-      <div><h3>Extra calls</h3><p id="e-rates"></p></div>
-    </div>
-  </section>
-
   <section id="link" class="wrap" aria-labelledby="link-h">
-    <div class="sec-head"><h2 id="link-h">Cogmenta Link.</h2><p>Connects your printers, phones and isolated computers, so LoOP Agent can use them. Works with every kit.</p></div>
+    <div class="sec-head"><h2 id="link-h">Cogmenta Link.</h2><p>Connects printers, phones and isolated computers.</p></div>
     <div class="links-grid" id="links-grid"></div>
   </section>
 
@@ -523,6 +479,45 @@ h2 .muted { color: var(--color-muted); }
   <section id="compare" class="wrap" aria-labelledby="cmp-h">
     <div class="sec-head"><h2 id="cmp-h">Compare the kits.</h2></div>
     <div class="compare-scroll"><table class="compare" id="compare-table"></table></div>
+  </section>
+
+  <section id="plans" class="wrap" aria-labelledby="plans-h">
+    <div class="sec-head"><h2 id="plans-h">LoOP Work.</h2><p>Monthly. Matched to your kit.</p></div>
+    <div class="est panel">
+      <div>
+        <div class="ctl">
+          <div class="val"><label for="e-people">People at your office</label><output id="e-people-v" for="e-people">15</output></div>
+          <input type="range" id="e-people" min="1" max="41" value="15">
+        </div>
+        <div class="ctl">
+          <div class="val"><label for="e-phone">Calls a day</label><output id="e-phone-v" for="e-phone">12</output></div>
+          <input type="range" id="e-phone" min="0" max="120" step="1" value="12">
+          <p class="hint">Calls LoOP Agent answers or makes.</p>
+        </div>
+      </div>
+      <div class="bill" aria-live="polite">
+        <p class="plan" id="e-plan"></p>
+        <p class="sum num" id="e-sum"></p>
+        <ul id="e-lines"></ul>
+      </div>
+    </div>
+    <div class="plans-scroll"><table class="plans-t" id="plans-table"></table></div>
+    <p class="monthly">Prices a month, in US dollars.</p>
+    <div class="covers">
+      <div><h3>Office fee</h3><p>Your models and agents, kept up to date. Box care and support.</p></div>
+      <div><h3>Per person</h3><p>Recording, captions and chat. LoOP Agent included.</p></div>
+      <div><h3>Extra calls</h3><p id="e-rates"></p></div>
+    </div>
+  </section>
+
+  <section id="runs" class="wrap" aria-labelledby="runs-h">
+    <div class="sec-head"><h2 id="runs-h">Where it runs.</h2><p>Same software, three ways.</p></div>
+    <div class="runs">
+      <article><h3>On site</h3><p>A capture kit in your office. Data stays on site.</p><p class="runs-p">Kit + LoOP Work</p></article>
+      <article><h3>Your cloud</h3><p>Runs in your firm’s private cloud.</p><p class="runs-p">Contact us</p></article>
+      <article><h3>Our cloud</h3><p>Hosted and run by Cogmenta.</p><p class="runs-p">Contact us</p></article>
+    </div>
+    <p class="runs-cta"><a class="btn btn--line" href="mailto:admin@cogmenta.biz?subject=Cogmenta%20cloud%20pricing">Ask about cloud</a></p>
   </section>
 
 </main>
