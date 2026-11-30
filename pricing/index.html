@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en" data-product="cogmenta" data-theme="light">
-<head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
+<title>Cogmenta Capture Kit</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Capture kit pricing | Cogmenta</title>
-<link rel="canonical" href="https://cogmenta.tech/pricing/">
-<link rel="icon" href="/assets/brand/cogmenta-icon.svg" type="image/svg+xml">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cogmenta.tech/pricing/">
-<meta property="og:title" content="Capture kit pricing | Cogmenta">
-<meta property="og:description" content="Capture Lite, Standard and Max. Compare them, configure one and buy it.">
-<meta property="og:site_name" content="Cogmenta">
-<meta property="og:image" content="https://cogmenta.tech/og-image.png">
-
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The Cogmenta capture kit in three sizes: Lite, Standard and Max. Compare them, configure one and buy it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,7 +108,7 @@ section { padding-block: var(--section-gap) 0; }
 .lineup-band { background: var(--color-paper-3); padding-block: var(--space-2xl) var(--space-3xl); border-top: 1px solid var(--color-rule); }
 .lineup-band h2 { margin-bottom: var(--space-xl); }
 .lineup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.kit-card { display: grid; grid-template-rows: auto auto; gap: var(--space-lg); text-align: center; }
+.kit-card { display: grid; grid-template-rows: auto auto; align-content: start; gap: var(--space-lg); text-align: center; }
 /* every product picture fits its frame, bottom-aligned, at the real relative size (Lite is half as tall) */
 .fit { position: relative; }
 .fit > img { position: absolute; left: 10%; right: 10%; top: 8%; bottom: 6%; width: 80%; height: 86%; object-fit: contain; object-position: center bottom; }
@@ -130,6 +119,7 @@ section { padding-block: var(--section-gap) 0; }
 .kit-card .size { font-size: var(--text-sm); color: var(--color-muted); font-weight: 500; margin-top: var(--space-2xs); }
 .kit-card .tag { font-weight: 500; margin-top: var(--space-sm); color: var(--color-ink-2); }
 .kit-card .price { color: var(--color-muted); margin-top: var(--space-sm); font-size: var(--text-sm); }
+.kit-card .price span { display: block; }
 .kit-card .acts { display: flex; justify-content: center; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); }
 
 .links-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
@@ -157,6 +147,38 @@ section { padding-block: var(--section-gap) 0; }
 .compare tbody td { text-align: center; padding: var(--space-md) var(--space-sm); color: var(--color-ink-2); }
 .compare tbody tr { border-bottom: 1px solid var(--color-rule); }
 .compare .none { color: var(--color-muted); }
+
+/* ---------- LoOP Work plans (Toast: hardware once, plan monthly; Algolia: allowance and the rate above it on every plan) */
+.est { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding: var(--space-2xl); align-items: center; }
+.est label { display: block; font-weight: 600; color: var(--color-ink); }
+.est .ctl + .ctl { margin-top: var(--space-xl); }
+.est .val { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.est .val output { font: 500 var(--text-sm) var(--font-data); color: var(--color-ink); }
+.est .hint { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+.est input[type="range"] { width: 100%; margin: var(--space-sm) 0 0; accent-color: var(--color-select); height: 28px; cursor: pointer; }
+.bill { background: var(--color-paper); border-radius: var(--radius-panel); padding: var(--space-xl); }
+.bill .plan { font-size: var(--text-sm); color: var(--color-muted); }
+.bill .plan b { color: var(--color-ink); font-weight: 600; }
+.bill .sum { font: 600 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); margin: var(--space-sm) 0 var(--space-lg); }
+.bill .sum small { font: 400 var(--text-lg) var(--font-body); color: var(--color-muted); letter-spacing: 0; margin-left: var(--space-xs); }
+.bill ul { margin: 0; padding: var(--space-md) 0 0; list-style: none; display: grid; gap: var(--space-xs); font-size: var(--text-sm); border-top: 1px solid var(--color-rule); }
+.bill li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); }
+.bill li .v { font-family: var(--font-data); font-size: var(--text-xs); color: var(--color-ink-2); }
+.bill li.sub { color: var(--color-muted); }
+.bill .quote { font-size: var(--text-sm); color: var(--color-ink-2); }
+.plans-scroll { overflow-x: auto; margin-top: var(--space-2xl); }
+.plans-t { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--text-sm); }
+.plans-t th, .plans-t td { padding: var(--space-md) var(--space-sm); text-align: center; border-bottom: 1px solid var(--color-rule); transition: background-color var(--dur-short) var(--ease-out); }
+.plans-t thead th { vertical-align: bottom; }
+.plans-t thead .t { font: 600 var(--text-lg) var(--font-display); color: var(--color-ink); display: block; letter-spacing: var(--tracking-display); }
+.plans-t thead .p { color: var(--color-muted); font-weight: 400; display: block; }
+.plans-t tbody th { text-align: left; font-weight: 500; color: var(--color-muted); width: 28%; }
+.plans-t td { color: var(--color-ink-2); }
+.plans-t .on { background: var(--color-paper-3); }
+.plans-t thead .on .t { color: var(--color-select); }
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+.covers h3 { font: 600 var(--text-md) var(--font-body); letter-spacing: 0; color: var(--color-ink); margin-bottom: var(--space-2xs); }
+.monthly { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); }
 
 /* ---------- tier product page */
 .hero { text-align: center; padding-block: var(--space-xl) var(--space-xl); }
@@ -278,7 +300,9 @@ section { padding-block: var(--section-gap) 0; }
   :root { --gutter: 24px; --section-gap: 88px; }
   .lineup, .links-grid, .which { grid-template-columns: minmax(0, 1fr); }
   .lineup { gap: var(--space-2xl); }
-  .install, .closer { grid-template-columns: minmax(0, 1fr); padding: var(--space-xl) var(--space-lg); }
+  .install, .closer, .est { grid-template-columns: minmax(0, 1fr); padding: var(--space-xl) var(--space-lg); }
+  .covers { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .bill { padding: var(--space-lg); }
   .closer .view { max-height: 360px; order: -1; }
   .req { grid-template-columns: minmax(0, 1fr); }
   .side { display: contents; }
@@ -299,14 +323,16 @@ section { padding-block: var(--section-gap) 0; }
   .row { grid-template-columns: 48px minmax(0, 1fr); }
   .row .thumb { width: 48px; height: 40px; }
   .row .stepper { grid-column: 2; justify-self: start; }
+  .plans-t { min-width: 0; font-size: var(--text-xs); }
+  .plans-t th, .plans-t td { padding: var(--space-sm) var(--space-2xs); }
+  .plans-t thead .t { font-size: var(--text-md); }
+  .plans-t tbody th { width: 30%; }
   .chapters { gap: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 </style>
-</head>
-<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" fill="none"/></symbol>
@@ -318,7 +344,7 @@ section { padding-block: var(--section-gap) 0; }
 
 <header class="global">
   <div class="wrap">
-    <a href="/"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>Cogmenta</a>
+    <a href="https://cogmenta.tech/"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg>Cogmenta</a>
     <span class="crumb" id="crumb">Capture kit</span>
     <a class="link g-compare" id="g-compare" href="#compare" hidden>Compare</a>
     <span class="bar-total muted" id="g-total-wrap" hidden>Total <b class="num" id="bar-total">$5,499</b></span>
@@ -329,7 +355,7 @@ section { padding-block: var(--section-gap) 0; }
 <main id="v-lineup" data-view="lineup">
   <div class="local"><div class="wrap">
     <a class="name" href="#">Capture kit</a>
-    <nav aria-label="Capture kit"><a href="#lite">Lite</a><a href="#standard">Standard</a><a href="#max">Max</a><a href="#compare">Compare</a></nav>
+    <nav aria-label="Capture kit"><a href="#lite">Lite</a><a href="#standard">Standard</a><a href="#max">Max</a><a href="#compare">Compare</a><a href="#plans">Plans</a></nav>
   </div></div>
 
   <div class="family wrap">
@@ -367,6 +393,35 @@ section { padding-block: var(--section-gap) 0; }
     <div class="sec-head"><h2 id="cmp-h">Compare the kits.</h2></div>
     <div class="compare-scroll"><table class="compare" id="compare-table"></table></div>
   </section>
+
+  <section id="plans" class="wrap" aria-labelledby="plans-h">
+    <div class="sec-head"><h2 id="plans-h">LoOP Work, monthly.</h2><p>You buy the kit once. LoOP Work is a monthly plan that matches your kit.</p></div>
+    <div class="est panel">
+      <div>
+        <div class="ctl">
+          <div class="val"><label for="e-people">People at your office</label><output id="e-people-v" for="e-people">15</output></div>
+          <input type="range" id="e-people" min="1" max="41" value="15">
+        </div>
+        <div class="ctl">
+          <div class="val"><label for="e-phone">Calls a day</label><output id="e-phone-v" for="e-phone">12</output></div>
+          <input type="range" id="e-phone" min="0" max="120" step="1" value="12">
+          <p class="hint">Calls LoOP Agent answers or makes. We count 22 working days a month.</p>
+        </div>
+      </div>
+      <div class="bill" aria-live="polite">
+        <p class="plan" id="e-plan"></p>
+        <p class="sum num" id="e-sum"></p>
+        <ul id="e-lines"></ul>
+      </div>
+    </div>
+    <div class="plans-scroll"><table class="plans-t" id="plans-table"></table></div>
+    <p class="monthly">All plan prices are a month, in US dollars. LoOP Agent has no charge per job.</p>
+    <div class="covers">
+      <div><h3>Office fee</h3><p>Your company’s LoOP Work: its workflow models and agents, kept up to date, plus care for the capture box and support.</p></div>
+      <div><h3>Per person</h3><p>Recording, captioning and chat for each person. LoOP Agent is included, with no charge per job.</p></div>
+      <div><h3>Extra calls</h3><p id="e-rates"></p></div>
+    </div>
+  </section>
 </main>
 
 <!-- ======================= TIER PRODUCT PAGE ======================= -->
@@ -381,7 +436,7 @@ section { padding-block: var(--section-gap) 0; }
     <h1 id="t-h1">Capture Standard</h1>
     <div class="stage fit"><img id="t-hero" src="img/r3/hero-standard.webp" alt="" width="1400" height="1400"></div>
     <p class="lead" id="t-lead"></p>
-    <div class="acts"><a class="btn btn--fill" id="t-req" href="#buy-standard">Buy</a><span class="from num" id="t-from"></span></div>
+    <div class="acts"><a class="btn btn--fill" id="t-req" href="#buy-standard">Buy</a><span class="from num" id="t-from"></span><a class="from link num" id="t-monthly" href="#plans"></a></div>
   </div>
 
   <section aria-labelledby="hl-h">
@@ -449,6 +504,7 @@ section { padding-block: var(--section-gap) 0; }
         <ul id="order-list"></ul>
         <div class="total"><span>Total</span><b class="num" id="order-total">$5,499</b></div>
         <button class="btn btn--fill" id="req-btn" type="button">Buy this kit</button>
+        <p class="monthly num" id="o-monthly"></p>
         <p class="fine">Prices in US dollars. Our engineers install the kit on site.</p>
         <div class="sent" id="sent" hidden>
           <p>Copy your configuration and send it to your Cogmenta contact.</p>
@@ -460,7 +516,7 @@ section { padding-block: var(--section-gap) 0; }
   <div class="mbar"><span class="muted">Total <b class="num" id="m-total">$5,499</b></span><a class="btn btn--line btn--small" href="#order" id="m-req">Review and buy</a></div>
 </main>
 
-<footer class="foot"><div class="wrap"><span>Cogmenta capture kit. Prices in US dollars.</span><a class="link" href="/">cogmenta.tech</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Cogmenta capture kit. Prices in US dollars.</span><a class="link" href="https://cogmenta.tech/">cogmenta.tech</a></div></footer>
 
 <script>
 document.documentElement.classList.add("js");
@@ -469,17 +525,27 @@ const TIERS = {
   lite: { name: "Lite", price: 2499, size: "Up to 10 people", short: "Up to 10 people",
     tag: "Captures every PC.",
     lead: "Captures every PC.",
-    inc: [], software: "Cogmenta Capture, LoOP Agent, loop-infer (remote)" },
+    inc: [], software: "Cogmenta Capture, LoOP Agent, AI hosted by Cogmenta" },
   standard: { name: "Standard", price: 5499, size: "11 to 20 people", short: "11 to 20 people",
     tag: "Adds rooms and desks.",
     lead: "Captures every PC, room and desk.",
-    inc: [["camera", 2], ["webcam", 2], ["mic", 2]], software: "Cogmenta Capture, room capture, LoOP Agent, loop-infer (remote)" },
+    inc: [["camera", 2], ["webcam", 2], ["mic", 2]], software: "Cogmenta Capture, room capture, LoOP Agent, AI hosted by Cogmenta" },
   max: { name: "Max", price: 12999, size: "21 to 40 people", short: "21 to 40 people",
-    tag: "Adds wearables. Runs loop-infer on site.",
-    lead: "Adds wearables and runs loop-infer on site.",
-    inc: [["camera", 2], ["webcam", 2], ["mic", 2], ["wear", 2]], software: "Cogmenta Capture, room capture, LoOP Agent, loop-infer (on site)" },
+    tag: "Adds wearables. Runs its AI on site.",
+    lead: "Adds wearables and runs its AI on site.",
+    inc: [["camera", 2], ["webcam", 2], ["mic", 2], ["wear", 2]], software: "Cogmenta Capture, room capture, LoOP Agent, AI on site" },
 };
 const ORDER = ["lite", "standard", "max"];
+// LoOP Work monthly plan (draft, docs/box-plan.md 6.1; not yet agreed with James and DK)
+const PLAN = {
+  lite: { base: 290, per: 49, min: 1, max: 10, avatar: 0 },
+  standard: { base: 590, per: 59, min: 11, max: 20, avatar: 200 },
+  max: { base: 1190, per: 69, min: 21, max: 40, avatar: 500 },
+};
+const OVER = { call: 0.40, avatar: 0.45 };
+const CALLS_PER_PERSON = 1.5, DAYS = 22;   // calls included a working day, per person
+const CAP = 0.5;   // extra calls never cost more than half the office fee in a month
+const planFrom = t => PLAN[t].base + PLAN[t].per * PLAN[t].min;
 // add-ons: price, image, and the most a site can have on each tier (included counted; 0 = not offered)
 const ADD = {
   camera: { n: "Room camera", one: "room camera", many: "room cameras", price: 249, img: "dev-camera", limit: { lite: 0, standard: 4, max: 8 }, why: "Available from Standard." },
@@ -512,7 +578,7 @@ $("lineup").innerHTML = ORDER.map(t => `
     <div>
       <h3>Capture ${TIERS[t].name}</h3>
       <p class="tag">${TIERS[t].tag}</p>
-      <p class="price num">${usd(TIERS[t].price)}</p>
+      <p class="price num">${usd(TIERS[t].price)}<span>LoOP Work from ${usd(planFrom(t))} a month</span></p>
       <div class="acts"><a class="btn btn--line" href="#${t}" aria-label="Explore Capture ${TIERS[t].name}">Explore</a><a class="link" href="#buy-${t}">Buy</a></div>
     </div>
   </article>`).join("");
@@ -536,6 +602,55 @@ const cmpRows = [
 $("compare-table").innerHTML = `<thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th>${ORDER.map(t => `<th scope="col">${boxImg(t)}<span class="t">Capture ${TIERS[t].name}</span><span class="p num">${usd(TIERS[t].price)}</span></th>`).join("")}</tr></thead>
 <tbody>${cmpRows.map(([h, f]) => `<tr><th scope="row">${h}</th>${ORDER.map(t => { const v = f(t); return v ? `<td>${v}</td>` : `<td class="none">Not offered</td>`; }).join("")}</tr>`).join("")}</tbody>`;
 
+// ---------- LoOP Work plans
+const n0 = n => n.toLocaleString("en-US");
+const usd2 = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+$("e-rates").textContent = `Extra calls are ${usd2(OVER.call)} each, and never cost more than half your office fee in a month. Extra video assistant minutes are ${usd2(OVER.avatar)} each. Nothing else is charged by use.`;
+function renderPlans(on) {
+  const rows = [
+    ["Office fee", t => usd(PLAN[t].base)],
+    ["Per person", t => usd(PLAN[t].per)],
+    ["LoOP Agent", () => "Included"],
+    ["Calls included", () => `${CALLS_PER_PERSON} a day per person`],
+    ["Extra calls", () => `${usd2(OVER.call)} each`],
+    ["Most you pay for extra calls", t => usd(PLAN[t].base * CAP)],
+    ["Video assistant minutes", t => PLAN[t].avatar ? n0(PLAN[t].avatar) : null],
+  ];
+  const c = t => t === on ? ' class="on"' : "";
+  $("plans-table").innerHTML = `<caption class="visually-hidden">LoOP Work plans, prices a month</caption><thead><tr><th scope="col"><span class="visually-hidden">Plan</span></th>${ORDER.map(t => `<th scope="col"${c(t)}><span class="t">${TIERS[t].name}</span><span class="p">${TIERS[t].size}</span></th>`).join("")}</tr></thead>
+<tbody>${rows.map(([h, f]) => `<tr><th scope="row">${h}</th>${ORDER.map(t => { const v = f(t); return v ? `<td${c(t)}>${v}</td>` : `<td${c(t)}><span class="muted">None</span></td>`; }).join("")}</tr>`).join("")}</tbody>`;
+}
+function estimate() {
+  const people = +$("e-people").value, calls = +$("e-phone").value;
+  $("e-people-v").textContent = people > 40 ? "Over 40" : people;
+  $("e-phone-v").textContent = calls;
+  if (people > 40) {
+    renderPlans(null);
+    $("e-plan").innerHTML = "<b>Over 40 people</b>";
+    $("e-sum").textContent = "Quote";
+    $("e-lines").innerHTML = `<li class="sub"><span class="quote">Offices over 40 people get a quote with their kit.</span></li>`;
+    return;
+  }
+  const t = people <= 10 ? "lite" : people <= 20 ? "standard" : "max", P = PLAN[t];
+  const incDay = CALLS_PER_PERSON * people, xCalls = Math.round(Math.max(0, calls - incDay) * DAYS);
+  const cap = P.base * CAP, xCost = Math.min(xCalls * OVER.call, cap);
+  const lines = [
+    ["Office fee", P.base],
+    [`${people} ${people === 1 ? "person" : "people"} at ${usd(P.per)}`, people * P.per],
+    [`Calls, ${calls} a day of ${n0(Math.floor(incDay))} included`, xCalls ? null : "Included"],
+  ];
+  if (xCalls) lines.push([xCost === cap ? `Extra calls, ${n0(xCalls)} a month, capped at half the office fee` : `Extra calls, ${n0(xCalls)} a month at ${usd2(OVER.call)}`, xCost]);
+  lines.push(["LoOP Agent, no charge per job", "Included"]);
+  if (P.avatar) lines.push([`Video assistant, ${n0(P.avatar)} minutes`, "Included"]);
+  const sum = lines.reduce((a, [, v]) => a + (typeof v === "number" ? v : 0), 0);
+  renderPlans(t);
+  $("e-plan").innerHTML = `With Capture <b>${TIERS[t].name}</b>`;
+  $("e-sum").innerHTML = `${usd(Math.round(sum))}<small>a month</small>`;
+  $("e-lines").innerHTML = lines.filter(([, v]) => v !== null).map(([n, v]) => `<li class="${v === "Included" ? "sub" : ""}"><span>${n}</span><span class="v">${typeof v === "number" ? usd2(v) : v}</span></li>`).join("");
+}
+["e-people", "e-phone"].forEach(id => $(id).addEventListener("input", estimate));
+estimate();
+
 // ---------- tier page
 function renderTier(t) {
   const T = TIERS[t];
@@ -544,11 +659,12 @@ function renderTier(t) {
   const hero = $("t-hero"); hero.src = `img/r3/hero-${t}.webp`; hero.alt = "Capture box, " + T.name; hero.classList.toggle("short", t === "lite"); hero.classList.toggle("mid", t === "standard");
   $("t-lead").textContent = T.lead;
   $("t-from").textContent = "From " + usd(T.price);
+  $("t-monthly").textContent = `LoOP Work from ${usd(planFrom(t))} a month`;
   $("t-req").href = $("t-req-nav").href = "#buy-" + t;
   // highlights: only what this tier includes
   const hl = [["One capture box. It sits on a shelf.", `<img src="img/r3/box-${t}.webp" alt="Capture box" loading="lazy">`]];
   hl.push(["Cogmenta Capture runs on every PC.", `<img src="img/r3/link-oldPC.webp" alt="An office computer" loading="lazy">`]);
-  if (t !== "lite") hl.push(["Two room cameras, on the kit's own Wi-Fi.", `<img src="img/r3/dev-camera.webp" alt="Room camera" loading="lazy">`]);
+  if (t !== "lite") hl.push(["Two room cameras, on the kit’s own Wi-Fi.", `<img src="img/r3/dev-camera.webp" alt="Room camera" loading="lazy">`]);
   if (t !== "lite") hl.push(["A webcam and a mic for two desks. The mic has its own mute button.", `<div class="pair"><img src="img/r3/dev-webcam.webp" alt="Desk webcam" loading="lazy"><img src="img/r3/dev-mic.webp" alt="Desk mic" loading="lazy"></div>`]);
   if (t === "max") hl.push(["Two wearables. Their dock charges and syncs them.", `<img src="img/r3/dev-dock.webp" alt="Wearables in their dock" loading="lazy">`]);
   if (t === "lite") hl.push(["Add a webcam and a mic to up to two desks.", `<div class="pair"><img src="img/r3/dev-webcam.webp" alt="Desk webcam" loading="lazy"><img src="img/r3/dev-mic.webp" alt="Desk mic" loading="lazy"></div>`]);
@@ -617,6 +733,7 @@ const total = () => lines().reduce((a, [, p]) => a + (typeof p === "number" ? p 
 function renderOrder() {
   $("order-list").innerHTML = lines().map(([n, p, sub]) => `<li class="${sub ? "sub" : ""}"><span>${n}</span><span class="v">${typeof p === "number" ? usd(p) : p}</span></li>`).join("");
   $("order-total").textContent = $("m-total").textContent = $("bar-total").textContent = usd(total());
+  $("o-monthly").innerHTML = `Then LoOP Work from ${usd(planFrom(state.tier))} a month. <a class="link" href="#plans">See plans</a>`;
   $("sent").hidden = true;
 }
 $("steps").addEventListener("click", e => {
@@ -674,7 +791,7 @@ function route() {
     renderRequest(); if (stay) { const k = galNow; buildGal(); showGal(k === "kit" || !k ? "kit" : k); } else { buildGal(); scrollTo(0, 0); }
     document.title = "Buy Capture " + TIERS[req].name;
   } else {
-    document.title = "Capture kit pricing | Cogmenta";
+    document.title = "Cogmenta Capture Kit";
     const target = h && document.getElementById(h);
     if (target && $("v-lineup").contains(target)) requestAnimationFrame(() => target.scrollIntoView()); else scrollTo(0, 0);
   }
@@ -682,5 +799,3 @@ function route() {
 addEventListener("hashchange", route);
 route();
 </script>
-</body>
-</html>
