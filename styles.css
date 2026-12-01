@@ -710,7 +710,7 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .hook--link h3 { margin-top: 0; }
 
 /* ---- HOME: explore cards carry a picture from the page they open ---- */
-.hook--visual { position: relative; min-height: 280px; padding: 0; overflow: hidden; justify-content: flex-end; border: none; background: var(--cg-navy, #0B1F3A); }
+.hook--visual { position: relative; min-height: 340px; padding: 0; overflow: hidden; justify-content: flex-end; border: none; background: var(--cg-navy, #0B1F3A); }
 .hook--visual::before { z-index: 2; }
 .hv-art { position: absolute; inset: 0; display: block; transition: transform var(--cg-dur-base) var(--cg-ease); }
 .hook--visual:hover .hv-art { transform: scale(1.04); }
@@ -721,10 +721,16 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .hv-art--graph { background: #fff; }
 .hv-art--graph img { object-fit: contain; object-position: center top; padding: var(--cg-space-4) var(--cg-space-4) var(--cg-space-16); }
 .hv-art--box { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #1d3a5f, #0B1F3A 70%); }
-.hv-art--box img { width: 62%; height: auto; object-fit: contain; margin-top: -12%; }
+.hv-art--box img { width: 84%; height: auto; object-fit: contain; margin-top: -16%; }
 .hv-art--team { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #1d3a5f, #0B1F3A 70%); }
-.hv-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 200px; margin-top: -16%; }
-.hv-faces img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+.hv-faces { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: -18%; }
+.hv-row { display: flex; }
+.hv-art .hv-row > * { width: 60px; height: 60px; border-radius: 50%; flex: none; margin-left: -14px; box-shadow: 0 0 0 3px #0B1F3A; }
+.hv-row > *:first-child { margin-left: 0; }
+.hv-art .hv-row img { object-fit: cover; }
+.hv-row i { display: block; border: 2px dashed rgba(255,255,255,.45); background: #132D52; box-shadow: 0 0 0 3px #0B1F3A; }
+.hv-row:last-child { margin-left: 46px; }
+.hv-row:first-child { margin-right: 46px; }
 .hv-art--team::after { background: linear-gradient(180deg, transparent 60%, rgba(7, 21, 39, .7) 100%); }
 .hook--visual h3 { position: relative; z-index: 1; margin: 0; padding: var(--cg-space-6); color: #fff; font-size: var(--cg-text-lg); }
 .hook--visual:hover { box-shadow: var(--cg-shadow-md); }
@@ -732,7 +738,7 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 /* ---- HOME: drawn pictures on the Product and Technology cards ---- */
 .hv-art--draw { display: grid; place-items: start center; background: linear-gradient(180deg, #fff, #EEF4F6); }
 .hv-art--draw::after { background: linear-gradient(180deg, transparent 50%, rgba(7, 21, 39, .85) 100%); }
-.hv-svg { width: 100%; height: auto; margin-top: var(--cg-space-6); padding: 0 var(--cg-space-3); }
+.hv-svg { width: 100%; height: auto; margin-top: var(--cg-space-4); padding: 0 var(--cg-space-4); }
 
 /* ---- PRODUCT: the office render beside the three steps ---- */
 .how-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--cg-space-8); align-items: center; }
