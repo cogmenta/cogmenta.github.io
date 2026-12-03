@@ -25,6 +25,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cogmenta.tech/jobs/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://cogmenta.tech/pricing/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

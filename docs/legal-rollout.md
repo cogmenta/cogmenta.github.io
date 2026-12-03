@@ -9,7 +9,7 @@ The September 22, 2026 pages implement the owner-approved policy: local by defau
 - The effective date is September 22, 2026. Adjust it if publication is delayed.
 - Publishing these pages does not implement signup, consent, retention, or deletion in consuming apps, and does not change Google Cloud configuration.
 
-Privacy, security, deletion, and terms inquiries use `support@cogmenta.biz`.
+Privacy, security, deletion, and terms inquiries use `support@cogmenta.tech`.
 
 ## Product integration
 
@@ -38,4 +38,4 @@ Sources: [Google API Services User Data Policy](https://developers.google.com/te
 
 ## Current connector coverage
 
-The pages cover Slack, GitHub, Notion, Gmail, Drive, and Calendar, verified against the six current connector packages. Slack imports text, GitHub reads activity feeds rather than repository source, and Notion reads shared pages/data sources and top-level text rather than data-source rows or nested blocks. Provider permissions may exceed the reads performed. Keep these descriptions current when capabilities change. General consent, hosting, and deletion provisions cover all connectors; the Google Limited Use statement remains explicitly Google-specific. Both legal pages use `support@cogmenta.biz` throughout.
+The pages cover Slack, GitHub, Notion, Gmail, Drive, and Calendar, verified against the six current connector packages. Slack imports text, GitHub reads activity feeds rather than repository source, and Notion reads shared pages/data sources and top-level text rather than data-source rows or nested blocks. Provider permissions may exceed the reads performed. Keep these descriptions current when capabilities change. General consent, hosting, and deletion provisions cover all connectors; the Google Limited Use statement remains explicitly Google-specific. Both legal pages use `support@cogmenta.tech` throughout.

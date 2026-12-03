@@ -12,6 +12,7 @@ Live: https://cogmenta.tech/
 | `/product/` | Problem, how it works, the layer stack, where it runs, results, comparison, pilot |
 | `/technology/` | Dual loop and research, context scaling law, LawFlow |
 | `/team/` | Team, open roles, supporters |
+| `/jobs/` | Full job descriptions for the open roles |
 | `/pricing/` | Capture kit and LoOP Work plans |
 
 The site is English only; `/ko/` is a redirect to `/` so old links keep working. A new top-level folder must also be added to the `cp -R` line in `.github/workflows/deploy.yml`, or it will not be deployed.
