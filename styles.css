@@ -626,6 +626,7 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
   border-bottom: 1px solid var(--cg-border);
 }
 .page-hero .hero-title { max-width: 24ch; }
+.page-hero .team-line { font-weight: 400; line-height: var(--cg-leading-body); margin-top: var(--cg-space-4); }
 .jump { display: flex; flex-wrap: wrap; gap: var(--cg-space-2); margin-top: var(--cg-space-8); }
 .jump .cg-chip { height: var(--cg-control-h); padding: 0 var(--cg-space-4); font-size: var(--cg-text-sm); color: var(--cg-fg); text-decoration: none; transition: border-color var(--cg-dur-fast) var(--cg-ease); }
 .jump .cg-chip:hover { border-color: var(--cg-loop-outer); }
