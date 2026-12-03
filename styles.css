@@ -418,6 +418,18 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .person--stealth { border-style: dashed; }
 .person-photo { display: block; width: 144px; height: 144px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 3px solid var(--cg-surface); box-shadow: 0 0 0 1px var(--cg-border); margin-bottom: var(--cg-space-4); }
 .person-photo--stealth { background: radial-gradient(circle at 50% 38%, var(--cg-border) 0 25px, transparent 26px), radial-gradient(circle at 50% 100%, var(--cg-border) 0 48px, transparent 49px), var(--cg-bg-subtle); }
+/* a card that stands for several people: three silhouettes in one photo circle */
+.person-photo--group {
+  --u: 1px;
+  background:
+    radial-gradient(circle at 50% 40%, var(--cg-border) 0 calc(var(--u) * 22), var(--cg-bg-subtle) calc(var(--u) * 23) calc(var(--u) * 26), transparent calc(var(--u) * 27)),
+    radial-gradient(circle at 50% 104%, var(--cg-border) 0 calc(var(--u) * 44), var(--cg-bg-subtle) calc(var(--u) * 45) calc(var(--u) * 48), transparent calc(var(--u) * 49)),
+    radial-gradient(circle at 26% 44%, var(--cg-border) 0 calc(var(--u) * 16), transparent calc(var(--u) * 17)),
+    radial-gradient(circle at 26% 98%, var(--cg-border) 0 calc(var(--u) * 32), transparent calc(var(--u) * 33)),
+    radial-gradient(circle at 74% 44%, var(--cg-border) 0 calc(var(--u) * 16), transparent calc(var(--u) * 17)),
+    radial-gradient(circle at 74% 98%, var(--cg-border) 0 calc(var(--u) * 32), transparent calc(var(--u) * 33)),
+    var(--cg-bg-subtle);
+}
 .person h3 { font-size: var(--cg-text-lg); }
 .person-role { font-family: var(--cg-font-mono); font-size: var(--cg-text-2xs); font-weight: 500; letter-spacing: var(--cg-tracking-label); text-transform: uppercase; color: var(--cg-fg-muted); margin-top: var(--cg-space-1); }
 .person-bio { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--cg-space-6); text-align: left; background: var(--cg-surface); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--cg-dur-fast) var(--cg-ease), transform var(--cg-dur-fast) var(--cg-ease), visibility 0s linear var(--cg-dur-fast); }
@@ -433,25 +445,6 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .icon-link:hover { background: var(--cg-loop-outer); border-color: var(--cg-loop-outer); color: var(--cg-bg); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* the small stealth cards stack in the grid's last cell and split its height */
-.stealth { display: flex; flex-direction: column; gap: var(--cg-space-6); }
-.stealth > .stealth-card { flex: 1; }
-.stealth-card { position: relative; display: flex; flex-direction: column; gap: var(--cg-space-3); padding: var(--cg-space-6) var(--cg-space-4); border: 1px dashed var(--cg-border); border-radius: var(--cg-radius-lg); background: var(--cg-surface); }
-.stealth-avatar {
-  width: var(--cg-space-12); height: var(--cg-space-12); border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 38%, var(--cg-border) 0 9px, transparent 10px),
-    radial-gradient(circle at 50% 100%, var(--cg-border) 0 17px, transparent 18px),
-    var(--cg-bg-subtle);
-}
-/* a card that stands for several people gets overlapping silhouettes */
-.stealth-avatars { display: flex; align-self: flex-start; }
-.stealth-avatars .stealth-avatar { flex: 0 0 auto; position: relative; box-shadow: 0 0 0 3px var(--cg-surface); }
-.stealth-avatars .stealth-avatar + .stealth-avatar { margin-left: -21px; }
-.stealth-avatars .stealth-avatar:nth-child(1) { z-index: 3; }
-.stealth-avatars .stealth-avatar:nth-child(2) { z-index: 2; }
-.stealth-card h3 { font-size: var(--cg-text-md); }
-.stealth-card p { font-size: var(--cg-text-sm); color: var(--cg-fg-muted); margin-top: var(--cg-space-1); }
 .stealth-tag { position: absolute; z-index: 2; top: var(--cg-space-4); right: var(--cg-space-4); font-family: var(--cg-font-mono); font-size: var(--cg-text-2xs); font-weight: 500; letter-spacing: var(--cg-tracking-label); text-transform: uppercase; color: var(--cg-fg-muted); padding: 2px var(--cg-space-2); border-radius: var(--cg-radius-pill); background: var(--cg-bg-subtle); }
 
 /* ---- TEAM: open role ---- */
@@ -595,6 +588,10 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
   .person:focus-within .person-bio { display: flex; }
   .person--stealth { grid-template-areas: "photo name" "bio bio"; }
   .person--stealth h3 { align-self: center; }
+  .person--stealth:has(.person-role) { grid-template-areas: "photo name" "photo role" "bio bio"; }
+  .person--stealth:has(.person-role) h3 { align-self: end; }
+  .person-photo--group { --u: calc(1px * 88 / 144); }
+  .person--stealth h3 { padding-right: var(--cg-space-16); }
   .hiring { grid-template-columns: 1fr; }
   .phases { grid-template-columns: 1fr; }
   .phase { border-right: none; border-bottom: 1px solid var(--cg-border); }
