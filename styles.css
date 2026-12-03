@@ -457,6 +457,8 @@ h1, h2, h3 { color: var(--cg-loop-outer); }
 .hiring h3 { font-size: var(--cg-text-lg); margin: var(--cg-space-2) 0; }
 .hiring > div > p { color: var(--cg-fg-muted); max-width: 60em; }
 .hiring-meta { list-style: none; display: flex; flex-wrap: wrap; gap: var(--cg-space-2); margin-top: var(--cg-space-4); }
+.hiring-actions { display: flex; flex-direction: column; align-items: center; gap: var(--cg-space-3); }
+.hiring-more { font-size: var(--cg-text-sm); color: var(--cg-accent-text); text-underline-offset: .2em; }
 
 /* ---- TEAM: supported by ---- */
 .backers { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cg-space-3) var(--cg-space-8); margin-top: var(--cg-space-8); padding-top: var(--cg-space-6); border-top: 1px solid var(--cg-border); }
