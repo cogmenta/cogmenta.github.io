@@ -11,7 +11,7 @@ Live: https://cogmenta.tech/
 | `/` | Hook, three pillars, pilot numbers, vision (decentralized expertise), links to the other pages |
 | `/product/` | Problem, how it works, the layer stack, where it runs, results, comparison, pilot |
 | `/technology/` | Dual loop and research, context scaling law, LawFlow |
-| `/team/` | Team, open roles, supporters |
+| `/team/` | Hidden since 2026-12-28; redirects to `/` (the old page is in git history) |
 | `/jobs/` | Full job descriptions for the open roles |
 | `/pricing/` | Capture kit and LoOP Work plans |
 
